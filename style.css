@@ -1,0 +1,250 @@
+:root {
+  --primary-color: #ff4d6d;
+  --secondary-color: #c9184a;
+  --bg-color: #ffe5ec;
+  --chocolate-color: #5d4037;
+  --chocolate-light: #795548;
+  --text-color: #590d22;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: var(--text-color);
+}
+
+.container {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  max-width: 90%;
+  width: 400px;
+}
+
+.title {
+  font-family: "Dancing Script", cursive;
+  font-size: 3rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  animation: float 3s ease-in-out infinite;
+}
+
+.flower-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+}
+
+.flower {
+  animation: bloom 2s ease-out forwards;
+}
+
+.flower:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.flower:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.flower:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.instruction {
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+.chocolate-container {
+  position: relative;
+  height: 200px; /* Space for chocolate/message */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.chocolate-bar {
+  width: 200px;
+  height: 120px;
+  background: linear-gradient(
+    45deg,
+    var(--chocolate-color),
+    var(--chocolate-light)
+  );
+  border-radius: 5px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s;
+  /* Create grid look with CSS gradients */
+  background-image:
+    linear-gradient(var(--chocolate-light) 2px, transparent 2px),
+    linear-gradient(90deg, var(--chocolate-light) 2px, transparent 2px);
+  background-size: 50px 60px; /* Divide into blocks */
+  background-color: var(--chocolate-color);
+}
+
+.chocolate-bar:active {
+  transform: scale(0.95);
+}
+
+/* Bite effect using clip-path could be complex to animate step-by-step without many classes.
+   Alternatively, we can use SVG images or mask images. 
+   Let's try a simple approach: overlapping white circles to simulate bites?
+   Or better: Use clip-path polygon that changes. */
+
+.message {
+  text-align: center;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.restart-btn {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.restart-btn:hover {
+  background: var(--secondary-color);
+}
+
+/* Background Hearts */
+.background-hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 1.5rem;
+  color: rgba(255, 77, 109, 0.6);
+  animation: floatUp 10s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bloom {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Page Transitions */
+.page {
+  transition: opacity 0.5s ease-in-out;
+}
+
+.page.hidden {
+  display: none;
+  opacity: 0;
+}
+
+/* Message Content */
+.message-content {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+}
+
+.message-content p {
+  margin-bottom: 10px;
+}
+
+/* Navigation Button */
+.nav-btn {
+  padding: 10px 25px;
+  background: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(201, 24, 74, 0.3);
+  transition:
+    transform 0.2s,
+    background 0.3s;
+  font-family: "Poppins", sans-serif;
+}
+
+.nav-btn:hover {
+  transform: scale(1.05);
+  background: var(--primary-color);
+}
